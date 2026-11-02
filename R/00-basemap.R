@@ -234,8 +234,9 @@ koelnmap_theme <- function(pal = koelnmap_pal) {
     theme(
       plot.background = element_rect(fill = pal$bg, colour = NA),
       plot.margin = margin_auto(12),
-      plot.title = element_text(
+      plot.title = element_markdown(
         family = paste(font, "SemiBold"), size = 24, colour = pal$ink,
+        lineheight = 1.33,
         margin = margin(b = 4)),
       plot.title.position = "plot",
       plot.subtitle = element_textbox(
