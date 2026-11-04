@@ -250,7 +250,10 @@ koelnmap_theme <- function(pal = koelnmap_pal) {
       plot.caption.position = "plot",
       legend.position = "top",
       legend.justification = "left",
-      legend.text = element_text(size = 10)
+      legend.text = element_text(size = 10),
+      strip.text = element_text(
+        family = paste(font, "SemiBold"),
+        color = "grey40", size = 12, margin = margin(t = 6, b = 4))
     )
 }
 
@@ -291,8 +294,10 @@ koelnmap_save <- function(p, file,
                           footer = koelnmap_footer,
                           attribution = osm_attribution,
                           scale = 2,
+                          width = 1080 * scale,
+                          height = 1350 * scale,
                           pal = koelnmap_pal) {
-  ragg::agg_png(here(file), width = 1080 * scale, height = 1350 * scale,
+  ragg::agg_png(here(file), width = width, height = height,
                 res = 150 * scale, background = pal$bg)
   on.exit(dev.off())
   print(p)
