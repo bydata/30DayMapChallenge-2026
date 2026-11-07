@@ -5,6 +5,7 @@ library(dplyr)
 library(ggplot2)
 library(grid)
 library(here)
+library(purrr)
 
 
 # ---- Settings ---------------------------------------------------------------
@@ -150,6 +151,43 @@ koelnmap_build_cache <- function() {
     filter(is.na(tunnel) | tunnel == "no") |>
     select(railway) |>
     koelnmap_write_layer("rail")
+
+  osm_tag <- function(other_tags, key) {
+    regexec(sprintf('"%s"=>"([^"]*)"', key), other_tags) |>
+      regmatches(x = other_tags) |>
+      map_chr(2, .default = NA_character_)
+  }
+
+  koelnmap_load_osm("multipolygons", "building IS NOT NULL") |>
+    mutate(height            = osm_tag(other_tags, "height"),
+          `building:levels` = osm_tag(other_tags, "building:levels"),
+          `roof:levels`     = osm_tag(other_tags, "roof:levels")) |>
+    select(name, building, height, `building:levels`, `roof:levels`) |>
+    koelnmap_write_layer("buildings")
+
+  is_closed_ring <- function(geom) {
+  map_lgl(geom, \(l) {
+    xy <- st_coordinates(l)[, 1:2, drop = FALSE]
+    nrow(xy) >= 4 && all(xy[1, ] == xy[nrow(xy), ])
+  })
+}
+part_filter <- "other_tags LIKE '%\"building:part\"=>%'"
+
+parts_lines <- koelnmap_load_osm("lines", part_filter)
+parts_lines <- parts_lines[is_closed_ring(st_geometry(parts_lines)), ] |>
+  st_cast("POLYGON")
+parts_polygons <- koelnmap_load_osm("multipolygons",
+                                    paste("building IS NULL AND", part_filter))
+
+  bind_rows(parts_lines, parts_polygons) |>
+    mutate(`building:part`   = osm_tag(other_tags, "building:part"),
+          height            = osm_tag(other_tags, "height"),
+          min_height        = osm_tag(other_tags, "min_height"),
+          `building:levels` = osm_tag(other_tags, "building:levels"),
+          `roof:levels`     = osm_tag(other_tags, "roof:levels")) |>
+    select(name, `building:part`, height, min_height,
+          `building:levels`, `roof:levels`) |>
+    koelnmap_write_layer("building_parts")
 
   invisible(koelnmap_cache)
 }
