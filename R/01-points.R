@@ -8,10 +8,8 @@ source(here("R", "00-basemap.R"))
 
 wfs_url <- "https://geoportal.stadt-koeln.de/wss/service/trinkwasserbrunnen_wfs/guest"
 wfs_dsn <- paste0("WFS:", wfs_url)
-
-# Verfügbare Layer (FeatureTypes) anzeigen
 wfs_layers <- st_layers(wfs_dsn)
-print(wfs_layers)
+wfs_layers
 layer <- wfs_layers$name[1]
 wfs_layers$crs[1]
 
