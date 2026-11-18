@@ -78,9 +78,9 @@ koelnmap_osm_gpkg <- function(layer) {
     pbf,
     layer = layer,
     extra_tags = switch(layer,
-      lines  = c("railway", "tunnel", "barrier", "historic"),
-      points = c("amenity", "shop", "cuisine", "tourism", "leisure", "barrier", "historic"),
-      multipolygons = c("barrier", "historic"),
+      lines  = c("railway", "tunnel", "barrier", "historic", "bridge"),
+      points = c("amenity", "shop", "cuisine", "tourism", "leisure", "barrier", "historic", "highway"),
+      multipolygons = c("amenity", "barrier", "historic"),
       multilinestrings = c("route", "ref", "network", "operator", "from", "to", "colour", "barrier", "historic")
     ),
     force_vectortranslate = TRUE,
@@ -268,7 +268,7 @@ koelnmap_basemap <- function(type = c("city", "cathedral"), r = 4000, pal = koel
 # ---- Theme ------------------------------------------------------------------
 
 koelnmap_theme <- function(pal = koelnmap_pal) {
-  theme_void(base_family = font) +
+  theme_void(base_family = font, ink = pal$ink2) +
     theme(
       plot.background = element_rect(fill = pal$bg, colour = NA),
       plot.margin = margin_auto(12),
