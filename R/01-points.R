@@ -22,8 +22,8 @@ st_coordinates(df$msGeometry)[, "X"]
 n_fountains_rheinenergie <- sum(df$copyright == "RheinEnergie AG", na.rm = TRUE)
 n_fountains_municipality <- nrow(df) - n_fountains_rheinenergie
 
-waterdrop_svg_path <- here("media", "waterdrop.svg")
-fountain_img_path <- here("media", "trinkwasserbrunnen-edited.png")
+waterdrop_svg_path <- here("media", "trinkwasserbrunnen", "waterdrop.svg")
+fountain_img_path <- here("media", "trinkwasserbrunnen", "trinkwasserbrunnen-edited.png")
 
 crs <- 25832
 bbox <- st_transform(frame_bbox, crs)
