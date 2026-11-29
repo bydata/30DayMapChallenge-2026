@@ -46,7 +46,8 @@ p <- ggplot(df) +
     aes(fill = heat_class),
     alpha = 0.8
   ) +
-  scale_fill_manual(values = cat_pal) +
+  # scale_fill_manual(values = cat_pal) +
+  scale_fill_brewer(type = "div") +
   guides(
     fill = guide_legend(ncol = 1)
   ) +
