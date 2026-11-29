@@ -220,7 +220,11 @@ koelnmap_layer <- function(name, ext, clip = TRUE) {
 
 # ---- Basemap ----------------------------------------------------------------
 
-koelnmap_basemap <- function(type = c("city", "cathedral"), r = 4000, pal = koelnmap_pal) {
+koelnmap_basemap <- function(
+  type = c("city", "cathedral"),
+  r = 4000, 
+  pal = koelnmap_pal,
+  context = TRUE) {
   type <- match.arg(type)
   ext  <- koelnmap_extent(type, r)
 
@@ -242,7 +246,7 @@ koelnmap_basemap <- function(type = c("city", "cathedral"), r = 4000, pal = koel
   })
 
   context_layers <- NULL
-  if (type == "city") {
+  if (type == "city" && context) {
     context_streets <- koelnmap_layer("streets", st_sf(geometry = window_poly)) |>
       filter(class %in% c("motorway", "primary"))
     context_water <- koelnmap_layer("water", st_sf(geometry = window_poly))
@@ -282,7 +286,7 @@ koelnmap_theme <- function(pal = koelnmap_pal) {
         lineheight = 1.33,
         margin = margin(t = 6, b = 8)),
       plot.caption = element_textbox(
-        width = 1, size = 9, colour = pal$ink2, hjust = 0,
+        width = 1, size = 10, colour = pal$ink2, hjust = 0,
         lineheight = 1.15,
         margin = margin(t = -24)),
       plot.caption.position = "plot",
